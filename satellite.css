@@ -1,0 +1,107 @@
+/* satellite.css — Experience. Load AFTER base.css */
+.home-astronaut {
+  position: absolute;
+  right: 298px;
+  top: 471px;
+  width: 220px;
+  z-index: 2;
+}
+.sat-img {
+  position: absolute;
+  right: -60px;
+  top: 50px;
+  width: 580px;
+  z-index: 1;
+  animation: orbit-tilt 7s ease-in-out infinite;
+}
+
+@keyframes orbit-tilt {
+  0%, 100% { transform: rotate(0deg) translateY(0); }
+  50% { transform: rotate(-4deg) translateY(-16px); }
+}
+
+.exp-header {
+  position: absolute;
+  left: 120px;
+  top: 100px;
+  z-index: 3;
+}
+
+.exp-header h2 {
+  font-size: 48px;
+  margin-top: 10px;
+}
+
+.exp-cards {
+  position: absolute;
+  left: 120px;
+  top: 300px;
+  display:inline-flex;
+  gap: 32px;
+  z-index: 2;
+}
+
+.exp-card {
+  width: 340px;
+  padding: 28px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(6px);
+}
+
+.exp-card h3 {
+  font-size: 20px;
+  margin-bottom: 8px;
+}
+
+.exp-meta {
+  font-size: 13px;
+  color: var(--cyan);
+  margin-bottom: 12px;
+}
+
+.exp-card p:last-child {
+  color: var(--text-dim);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+
+
+
+.exp-cards1 {
+  position: absolute;
+  left: 120px;
+  top: 530px;
+  display:inline-flex;
+  gap: 32px;
+  z-index: 2;
+}
+
+.exp-card1 {
+  width: 340px;
+  padding: 28px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(6px);
+}
+
+.exp-card1 h3 {
+  font-size: 20px;
+  margin-bottom: 8px;
+}
+
+.exp-meta1 {
+  font-size: 13px;
+  color: var(--cyan);
+  margin-bottom: 12px;
+}
+
+.exp-card1 p:last-child {
+  color: var(--text-dim);
+  font-size: 15px;
+  line-height: 1.5;
+}
+

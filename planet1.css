@@ -1,0 +1,43 @@
+/* planet1.css — About Me. Load AFTER base.css */
+
+.about-planet {
+  position: absolute;
+  right: -140px;
+  top: -160px;
+  width: 620px;
+  z-index: 1;
+  animation: spin-slow 60s linear infinite;
+}
+
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.about-astronaut {
+  position: absolute;
+  right: 260px;
+  top: 380px;
+  width: 220px;
+  z-index: 2;
+}
+
+.about-text {
+  position: absolute;
+  left: 120px;
+  top: 260px;
+  max-width: 560px;
+  z-index: 3;
+}
+
+.about-text h2 {
+  font-size: 52px;
+  margin: 10px 0 24px;
+}
+
+.about-text p {
+  color: var(--text-dim);
+  font-size: 18px;
+  line-height: 1.7;
+  margin-bottom: 18px;
+}

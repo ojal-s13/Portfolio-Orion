@@ -1,0 +1,253 @@
+/* ============================================
+   BASE.CSS — shared by every screen
+   This file is what keeps your layout ratio-perfect.
+   Link it BEFORE each page's own CSS file.
+   ============================================ */
+
+:root {
+  --stage-w: 1440;
+  --stage-h: 810;
+
+  --navy-deep: #06071a;
+  --navy: #0b0e2e;
+  --purple: #6c5ce7;
+  --pink: #ff6fb0;
+  --cyan: #5ee7ff;
+  --star: #ffffff;
+  --text-main: #f4f4fb;
+  --text-dim: #b7b9d9;
+
+  --font-display: "Poppins", "Segoe UI", sans-serif;
+  --font-body: "Inter", "Segoe UI", sans-serif;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  background: var(--navy-deep);
+  overflow: hidden; /* each screen is a self-contained "room", not a scroll page */
+  font-family: var(--font-body);
+  color: var(--text-main);
+}
+
+/* ---------- THE SCALING STAGE ----------
+   Every page has ONE element with class="stage" sized at
+   exactly 1440x810px. script.js measures the window and applies
+   a single transform: scale(...) to this element so it always
+   fits, at the correct ratio, centered. Never give children of
+   .stage any unit other than px, based on their position on the
+   1440x810 canvas — that's what keeps this locked. */
+.stage-wrap {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--navy-deep);
+  background-image: url("Assets/Bg.png");
+}
+
+.stage {
+  position: relative;
+  width: 1440px;
+  height: 810px;
+  transform-origin: center center;
+  flex-shrink: 0;
+  background-image: url("Assets/Bg.png");
+  background-size: cover;
+  background-position: center;
+}
+
+/* ---------- STARFIELD ---------- */
+.starfield {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.star {
+  position: absolute;
+  background: var(--star);
+  border-radius: 50%;
+  opacity: 0.8;
+  animation: twinkle 3s ease-in-out infinite;
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0.25; }
+  50% { opacity: 1; }
+}
+
+/* ---------- DOT NAVIGATION (right edge of stage) ---------- */
+.dot-nav {
+  position: absolute;
+  right: 40px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.dot-nav a {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.25);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  display: block;
+  transition: background 0.25s, transform 0.25s;
+}
+
+.dot-nav a:hover {
+  transform: scale(1.3);
+}
+
+.dot-nav a.active {
+  background: var(--cyan);
+  box-shadow: 0 0 10px var(--cyan);
+}
+
+/* ---------- PREV / NEXT ARROWS ---------- */
+.screen-arrow {
+  position: absolute;
+  bottom: 40px;
+  z-index: 50;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text-main);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  text-decoration: none;
+  transition: background 0.25s, transform 0.25s;
+}
+
+.screen-arrow:hover {
+  background: rgba(255, 255, 255, 0.15);
+  transform: scale(1.08);
+}
+
+.screen-arrow.prev { left: 40px; }
+.screen-arrow.next { right: 110px; }
+
+/* ---------- SHARED TEXT UTILITIES ---------- */
+.eyebrow {
+  font-family: var(--font-display);
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  font-size: 14px;
+  color: var(--cyan);
+}
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+  font-weight: 600;
+}
+
+.btn {
+  display: inline-block;
+  padding: 14px 32px;
+  border-color: #06071a;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--star), var(--pink));
+  color: #4d041a;
+  text-decoration: none;
+  font-family: var(--font-display);
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(108, 92, 231, 0.45);
+}
+
+/* ---------- FADE TRANSITION OVERLAY (used by transition.js) ---------- */
+.fade-overlay {
+  position: fixed;
+  inset: 0;
+  background: var(--navy-deep);
+  z-index: 9999;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+}
+
+.fade-overlay.active {
+  opacity: 1;
+  pointer-events: all;
+}
+
+body.is-loading .stage-wrap {
+  opacity: 0;
+}
+
+.stage-wrap {
+  opacity: 1;
+  transition: opacity 0.4s ease;
+}
+
+/* ---------- MOBILE FALLBACK ----------
+   Below 700px wide, scaling a 1440px canvas down makes text
+   unreadably small and touch targets tiny. Instead we drop the
+   stage system and let content stack normally in a scrollable
+   column. Each page's own CSS provides a .mobile-stack version
+   of its content inside <div class="mobile-only">. */
+.mobile-only { display: none; }
+
+@media (max-width: 700px) {
+  html, body { overflow-y: auto; overflow-x: hidden; }
+  .stage-wrap { display: none; }
+  .mobile-only { display: block; }
+  .dot-nav { display: none; }
+}
+
+/* generic stacked section used by planet1/planet2/asteroids/satellite/spaceship
+   on mobile, so each page doesn't need to redefine this layout */
+.m-section {
+  min-height: 100vh;
+  padding: 60px 24px 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: radial-gradient(circle at 70% 10%, #1a1650, var(--navy-deep) 65%);
+}
+
+.m-section h2 {
+  font-size: 32px;
+  margin: 10px 0 20px;
+}
+
+.m-section p {
+  color: var(--text-dim);
+  font-size: 16px;
+  line-height: 1.6;
+  margin-bottom: 14px;
+}
+
+.m-nav {
+  display: flex;
+  gap: 12px;
+  margin-top: 28px;
+  flex-wrap: wrap;
+}
+
+.m-nav .btn {
+  padding: 10px 20px;
+  font-size: 14px;
+}
+

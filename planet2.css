@@ -1,0 +1,84 @@
+/* planet2.css — Education. Load AFTER base.css */
+
+.edu-planet {
+  position: absolute;
+  left: -150px;
+  bottom: -50px;
+  width: 560px;
+  z-index: 1;
+  opacity: 0.9;
+
+}
+.about-astronaut {
+  position: absolute;
+  right: 260px;
+  top: 380px;
+  width: 220px;
+  z-index: 2;
+}
+
+.edu-header {
+  position: absolute;
+  left: 120px;
+  top: 90px;
+  z-index: 3;
+  font-family: 'Courier New', Courier, monospace;
+}
+
+.edu-header h2 {
+  font-size: 48px;
+  margin-top: 10px;
+  font-family:  monospace;
+}
+
+.timeline {
+  position: absolute;
+  left: 120px;
+  top: 240px;
+  width: 1200px;
+  height: 360px;
+  z-index: 2;
+}
+
+.timeline-line {
+  position: absolute;
+  top: 20px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, var(--purple), var(--cyan));
+}
+
+.timeline-node {
+  position: absolute;
+  top: 0;
+  width: 300px;
+}
+
+.node-dot {
+  display: block;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--cyan);
+  box-shadow: 0 0 12px var(--cyan);
+  margin-bottom: 24px;
+}
+
+.node-card h3 {
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 27px;
+  margin-bottom: 6px;
+}
+
+.node-year {
+  font-size: 13px;
+  color: var(--cyan);
+  margin-bottom: 10px;
+}
+
+.node-card p {
+  color: var(--text-dim);
+  font-size: 15px;
+  line-height: 1.5;
+}

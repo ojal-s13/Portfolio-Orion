@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ojal's Universe</title>
+  <link rel="stylesheet" href="base.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-page="home">
+
+  <div class="stage-wrap">
+    <div class="stage">
+      <div class="starfield"></div>
+
+      <!-- background planet, floating far bottom-left -->
+      <img src="Assets/planet-jupiter.png" alt="" class="home-planet" />
+
+      <!-- astronaut / mascot floating center-right -->
+      <img src="Assets/orion.png" alt="Astronaut floating in space" class="home-astronaut" />
+
+      <div class="home-text">
+        <p class="eyebrow">Welcome to</p>
+        <h1>Ojal's Universe</h1>
+        <p class="home-subtitle">
+          Hi there!, I am Orion. I'll be your guide in this Universe.
+          <br>
+
+          Ojal is — <span id="typewriter"></span> Student
+        </p>
+        <a href="planet1.html" class="btn btn-nav">Explore Universe →</a>
+      </div>
+
+      <!-- dot navigation to every screen -->
+      <nav class="dot-nav">
+        <a href="index.html" data-page="home" title="Home"></a>
+        <a href="planet1.html" data-page="about" title="About"></a>
+        <a href="planet2.html" data-page="education" title="Education"></a>
+        <a href="asteroids.html" data-page="skills" title="Skills"></a>
+        <a href="satellite.html" data-page="experience" title="Experience"></a>
+        <a href="spaceship.html" data-page="contact" title="Contact"></a>
+      </nav>
+
+      <a href="planet1.html" class="screen-arrow next btn-nav">→</a>
+    </div>
+  </div>
+
+  <!-- mobile fallback: simple stacked version, no scaling stage -->
+  <div class="mobile-only">
+    <section class="m-hero">
+      <p class="eyebrow">Welcome to</p>
+      <h1>Ojal's Universe</h1>
+      <p class="home-subtitle">Hi there! I'm Ojal -<span id="typewriter-m"></span> Student</p>
+      <a href="planet1.html" class="btn">Explore My Universe →</a>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+  <script src="typewriter.js"></script>
+  <script src="transition.js"></script>
+  <script>
+    startTypewriter("typewriter", ["Graphic Design.", "Web Development.", "Branding"]);
+    startTypewriter("typewriter-m", ["Graphic Design", "Web Development.", "Branding"]);
+    
+  </script>
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact — Ojal's Universe</title>
+  <link rel="stylesheet" href="base.css" />
+  <link rel="stylesheet" href="spaceship.css" />
+</head>
+<body data-page="contact">
+
+  <div class="stage-wrap">
+    <div class="stage">
+      <div class="starfield"></div>
+
+      <img src="Assets/spaceship.png" alt="Spaceship ready for launch" class="ship-img" />
+
+      <div class="contact-panel">
+        <p class="eyebrow">05 — Contact</p>
+        <h2>Let's Launch Something</h2>
+        <p class="contact-sub">
+          Have a project, a question, or just want to say hi? Send a
+          transmission below.
+        </p>
+
+        <form class="contact-form" onsubmit="return false;">
+          <input type="text" placeholder="Your name" required />
+          <input type="email" placeholder="Your email" required />
+          <textarea rows="4" placeholder="Your message" required></textarea>
+          <button type="submit" class="btn">Send Transmission →</button>
+        </form>
+
+        <div class="socials">
+          <a href="https://www.instagram.com/ojal_s13/" target="_blank">Instagram</a>
+          <a href="https://mail.google.com/mail/u/0/?tab=rm&ogbl#inbox?compose=DmwnWrRrlZkdPfXJCLFZWtnPhCrFhKCZSGkJKNBthmDRmwgRPjSHCDVhlDGcjkrmrMWZvbsqNDkq" target="_blank">Email</a>
+        </div>
+      </div>
+
+      <nav class="dot-nav">
+        <a href="index.html" data-page="home" title="Home"></a>
+        <a href="planet1.html" data-page="about" title="About"></a>
+        <a href="planet2.html" data-page="education" title="Education"></a>
+        <a href="asteroids.html" data-page="skills" title="Skills"></a>
+        <a href="satellite.html" data-page="experience" title="Experience"></a>
+        <a href="spaceship.html" data-page="contact" title="Contact"></a>
+      </nav>
+
+      <a href="satellite.html" class="screen-arrow prev btn-nav">←</a>
+    </div>
+  </div>
+
+  <div class="mobile-only">
+    <section class="m-section">
+      <p class="eyebrow">05 — Contact</p>
+      <h2>Let's Launch Something</h2>
+      <p>Have a project, a question, or just want to say hi? Send a transmission below.</p>
+      <form class="contact-form" onsubmit="return false;">
+        <input type="text" placeholder="Your name" required />
+        <input type="email" placeholder="Your email" required />
+        <textarea rows="4" placeholder="Your message" required></textarea>
+        <button type="submit" class="btn">Send Transmission →</button>
+      </form>
+      <div class="m-nav">
+        <a href="satellite.html" class="btn">← Experience</a>
+        <a href="index.html" class="btn">Home ↺</a>
+      </div>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+  <script src="transition.js"></script>
+</body>
+</html>
